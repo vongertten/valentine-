@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(#ffb6c1, #ffc0cb);
+        min-height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    h1 {
+        margin-top: 50px;
+        font-size: 6vw;
+    }
+
+    button {
+        font-size: 5vw;
+        padding: 3vw 6vw;
+        margin: 3vw;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    #noBtn {
+        position: absolute;
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        animation: floatUp 4s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    #secretCounter {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
+        color: transparent;
+        user-select: none;
+    }
+
+    #secretCounter.show {
+        color: black;
+        background: white;
+        padding: 6px 10px;
+        border-radius: 8px;
+    }
+
+    #result {
+        font-size: 8vw;
+        color: red;
+        margin-top: 20px;
+        transition: transform 0.5s;
+    }
+</style>
+</head>
+<body>
+
+<h1>Vill du bli min Valentine? 💘</h1>
+
+<button onclick="yesClicked()">JA 😍</button>
+<button id="noBtn" onmouseover="moveNo()">NEJ 💔</button>
+
+<div id="secretCounter" onclick="toggleCounter()">
+    NEJ-försök: <span id="noCount">0</span>
+</div>
+
+<div id="result"></div>
+
+<script>
+let noClicks = localStorage.getItem("noClicks") ? parseInt(localStorage.getItem("noClicks")) : 0;
+let scale = 1;
+
+function moveNo() {
+    noClicks++;
+    localStorage.setItem("noClicks", noClicks);
+    document.getElementById("noCount").innerText = noClicks;
+
+    scale -= 0.08;
+    if (scale < 0.3) scale = 0.3;
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.transform = `scale(${scale})`;
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function yesClicked() {
+    localStorage.setItem("valentineYes", "true");
+    const result = document.getElementById("result");
+    result.innerText = "💖 HON SA JA! 💖";
+    result.style.transform = "scale(1.3)";
+    setTimeout(() => result.style.transform = "scale(1)", 500);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 400);
+
+function toggleCounter() {
+    document.getElementById("secretCounter").classList.toggle("show");
+}
+
+// Visa NEJ-försök om man redan har klickat på sidan tidigare
+document.getElementById("noCount").innerText = noClicks;
+</script>
+
+</body>
+</html>
